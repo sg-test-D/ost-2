@@ -1,2 +1,29 @@
+# The branch flow builds the tree, the configuration and the index of the
+# feature branch only when the push of the feature branch is admitted here.
+# [main] stays listed because a pull request's valid destinations come from
+# this same key.
+destination_branches:
+  - branch: 'test/*'
+  - main
+
+cost_estimation:
+  enabled: false
+
+# The three steps that prepare a job.  The tree builder gives the tree of the
+# repository, and the config builder turns the indexer on.
+tree_builder:
+  enabled: true
+  script: '${TERRATEAM_ROOT}/bin/tree-builder'
+
+config_builder:
+  enabled: true
+  script: |
+    #! /usr/bin/env python3
+    import json
+    import sys
+    config = json.loads(sys.stdin.read())
+    config.setdefault('indexer', {})['enabled'] = True
+    print(json.dumps(config))
+
 engine:
   name: tofu
