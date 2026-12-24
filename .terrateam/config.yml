@@ -1,9 +1,2 @@
-automerge:
-  enabled: true
-  require_explicit_apply: include_layers
-dirs:
-  database:
-    when_modified:
-      depends_on: dir:base
 engine:
   name: tofu
