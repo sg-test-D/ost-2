@@ -2,7 +2,7 @@ access_control:
   enabled: true
   policies:
   - apply:
-    - repo:triage
+    - repo:read
     tag_query: ''
 engine:
   name: tofu
