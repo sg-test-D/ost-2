@@ -1,8 +1,8 @@
 access_control:
   enabled: true
   policies:
-  - plan:
-    - repo:write
+  - apply:
+    - repo:triage
     tag_query: ''
 engine:
   name: tofu
