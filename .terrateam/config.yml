@@ -1,9 +1,31 @@
-apply_requirements:
-  checks:
-  - approved:
-      enabled: true
-    tag_query: and
+dirs:
+  tf:
+    create_and_select_workspace: false
+    tags:
+    - tf
+    workspaces:
+      workspace1:
+        tags:
+        - workspace1
+      workspace2:
+        tags:
+        - workspace2
 engine:
   name: tofu
-indexer:
-  enabled: true
+workflows:
+- plan:
+  - extra_args:
+    - -backend-config=backend-workspace1.conf
+    type: init
+  - extra_args:
+    - -var-file=workspace1.tfvars
+    type: plan
+  tag_query: tf workspace1
+- plan:
+  - extra_args:
+    - -backend-config=backend-workspace2.conf
+    type: init
+  - extra_args:
+    - -var-file=workspace2.tfvars
+    type: plan
+  tag_query: tf workspace2
