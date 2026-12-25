@@ -1,19 +1,31 @@
+dirs:
+  tf:
+    create_and_select_workspace: false
+    tags:
+    - tf
+    workspaces:
+      workspace1:
+        tags:
+        - workspace1
+      workspace2:
+        tags:
+        - workspace2
 engine:
-  name: stategraph
-  tf_cmd: tofu
-
+  name: tofu
 workflows:
-  - tag_query: dir:tf
-    lock_policy: apply
-    plan:
-      - type: run
-        cmd: ['${TERRATEAM_ROOT}/.terrateam/ensure-state.sh']
-        visible_on: always
-      - type: init
-      - type: plan
-    apply:
-      - type: run
-        cmd: ['${TERRATEAM_ROOT}/.terrateam/ensure-state.sh']
-        visible_on: always
-      - type: init
-      - type: apply
+- plan:
+  - extra_args:
+    - -backend-config=backend-workspace1.conf
+    type: init
+  - extra_args:
+    - -var-file=workspace1.tfvars
+    type: plan
+  tag_query: tf workspace1
+- plan:
+  - extra_args:
+    - -backend-config=backend-workspace2.conf
+    type: init
+  - extra_args:
+    - -var-file=workspace2.tfvars
+    type: plan
+  tag_query: tf workspace2
