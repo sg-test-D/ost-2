@@ -1,6 +1,21 @@
+# A drift that reconciles with restart_on_change off, with the reconcile apply held open by a
+# hook, so that the test can move the branch while it runs.
+
 drift:
-  enabled: false
-  reconcile: true
-  schedule: hourly
+  enabled: true
+  schedules:
+    default:
+      reconcile: true
+      restart_on_change: false
+      schedule: hourly
+      tag_query: ''
 engine:
   name: tofu
+
+hooks:
+  apply:
+    pre:
+    - cmd:
+      - 'sleep'
+      - '60'
+      type: run
