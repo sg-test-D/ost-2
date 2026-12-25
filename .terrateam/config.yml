@@ -1,2 +1,7 @@
+automerge:
+  enabled: true
+  delete_branch: false
+  merge_strategy: squash
+
 engine:
   name: tofu
