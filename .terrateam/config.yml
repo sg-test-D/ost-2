@@ -1,6 +1,5 @@
-dirs:
-  marker_terrateam_loses:
-    when_modified:
-      autoplan: false
 engine:
   name: tofu
+when_modified:
+  prechecks:
+    - user: ['!terrateam-test-user02']
