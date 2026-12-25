@@ -1,7 +1,8 @@
 access_control:
-  enabled: false
+  enabled: true
   policies:
-  - plan: []
+  - plan:
+    - repo:admin
     tag_query: ''
 engine:
   name: tofu
