@@ -2,7 +2,9 @@ access_control:
   enabled: true
   policies:
   - plan:
-    - repo:read
+    - '*'
     tag_query: ''
 engine:
   name: tofu
+when_modified:
+  autoplan: false
