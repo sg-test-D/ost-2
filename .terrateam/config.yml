@@ -1,2 +1,30 @@
+when_modified:
+  autoapply: false
+  autoplan: false
+
+notifications:
+  summary:
+    enabled: true
+    mode: pull_request
+
+workflows:
+  - tag_query: 'dir:tf1'
+    plan:
+      - type: init
+      - type: plan
+
+    apply:
+      - type: run
+        cmd: ['sleep', '20']
+      - type: init
+      - type: apply
+
+  - tag_query: 'dir:tf2'
+    plan:
+      - type: run
+        cmd: ['sleep', '20']
+      - type: init
+      - type: plan
+
 engine:
   name: tofu
